@@ -1,44 +1,24 @@
 class Solution {
 public:
     int threeSumClosest(vector<int>& nums, int target) {
-
-        int n = nums.size();
-
         sort(nums.begin(), nums.end());
-
+        int n = nums.size();
         int ans = nums[0] + nums[1] + nums[2];
 
-        for(int i = 0; i < n - 2; i++)
-        {
-            int j = i + 1;
-            int k = n - 1;
+        for (int i = 0; i < n - 2; i++) {
+            int l = i + 1, h = n - 1;
+            while (l < h) {
+                int sum = nums[i] + nums[l] + nums[h];
+                if (sum == target) return sum;
 
-            while(j < k)
-            {
-                int sum = nums[i] + nums[j] + nums[k];
-
-                // Check whether current sum is closer
-                if(abs(target - sum) < abs(target - ans))
-                {
+                if (abs(sum - target) < abs(ans - target)) {
                     ans = sum;
                 }
 
-                if(sum < target)
-                {
-                    j++;
-                }
-                else if(sum > target)
-                {
-                    k--;
-                }
-                else
-                {
-                    // Exact answer
-                    return sum;
-                }
+                if (sum < target) l++;
+                else h--;
             }
         }
-
         return ans;
     }
 };
